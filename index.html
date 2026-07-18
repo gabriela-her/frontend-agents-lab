@@ -4,13 +4,241 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>src</title>
+    <title>Lit Figma Showroom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./src/index.css" />
-    <script type="module" src="/src/my-element.ts"></script>
+    <script type="module" src="/src/main.ts"></script>
+    <style>
+      body {
+        background-color: #0f172a;
+        color: #ffffff;
+        font-family: 'Outfit', sans-serif;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        min-height: 100vh;
+      }
+      @media (prefers-color-scheme: light) {
+        body {
+          background-color: #f8fafc;
+          color: #0f172a;
+        }
+      }
+      
+      .showroom-container {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 40px 20px;
+        box-sizing: border-box;
+      }
+      
+      header {
+        text-align: center;
+        margin-bottom: 50px;
+        margin-top: 30px;
+      }
+      
+      header h1 {
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #666bd3 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      
+      header p {
+        color: #94a3b8;
+        font-size: 1.1rem;
+      }
+      
+      @media (prefers-color-scheme: light) {
+        header p {
+          color: #64748b;
+        }
+      }
+      
+      section {
+        margin-bottom: 60px;
+      }
+      
+      section h2 {
+        font-size: 1.8rem;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+      }
+      
+      @media (prefers-color-scheme: light) {
+        section h2 {
+          border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+        }
+      }
+      
+      .navbar-demo {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+      
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 30px;
+      }
+      
+      .card-showcase {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .card-showcase-label {
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #666bd3;
+      }
+      
+      .modal-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 20px;
+      }
+      
+      .btn-trigger {
+        background-color: #666bd3;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      
+      .btn-trigger:hover {
+        background-color: #5659b8;
+        transform: translateY(-2px);
+      }
+    </style>
   </head>
   <body>
-    <my-element>
-      <h1>Get started</h1>
-    </my-element>
+    <!-- Navbar Section: Rendered directly at the top -->
+    <div class="navbar-demo">
+      <my-navbar id="nav-dark" logo-text="Moon System" variant="default" active-tab="Music"></my-navbar>
+      <my-navbar id="nav-light" logo-text="Moon System" variant="light" active-tab="Gallery"></my-navbar>
+    </div>
+
+    <div class="showroom-container">
+      <header>
+        <h1>Moon Design System Showroom</h1>
+        <p>LitElement components faithful to Figma design specs</p>
+      </header>
+
+      <!-- Section: Navigation Bar Info -->
+      <section>
+        <h2>Navbar Component</h2>
+        <p style="opacity: 0.8; margin-bottom: 20px;">
+          The navbars above showcase the mobile-ready, responsive header layout with custom buttons, logo, and active state indicators. Try changing tabs or resizing the browser!
+        </p>
+      </section>
+
+      <!-- Section: Cards Comparison -->
+      <section>
+        <h2>Card Component Comparison</h2>
+        <div class="card-grid">
+          <!-- original my-card -->
+          <div class="card-showcase">
+            <div class="card-showcase-label">V1 - Non-Figma Card (Default)</div>
+            <my-card 
+              title="Original Card Component" 
+              description="This is the original card variant, which has a glassmorphic background but does not strictly follow the Figma tokens."
+              image-url="https://picsum.photos/600/400?random=1"
+              variant="default"
+            ></my-card>
+          </div>
+          
+          <!-- figma-based my-card-figma (dark) -->
+          <div class="card-showcase">
+            <div class="card-showcase-label">V2 - Figma Card (Dark / Default)</div>
+            <my-card-figma 
+              headline="About This Quiz"
+              title="Figma Card (Dark)" 
+              description="Wolves supposedly howl at it, a fairy tale claims a cow once jumped over it and legends say if you look hard enough, there's a man in it."
+              image-url="https://picsum.photos/600/400?random=2"
+              variant="default"
+            ></my-card-figma>
+          </div>
+
+          <!-- figma-based my-card-figma (light) -->
+          <div class="card-showcase">
+            <div class="card-showcase-label">V2 - Figma Card (Light)</div>
+            <my-card-figma 
+              headline="STEM Women"
+              title="Figma Card (Light)" 
+              description="Explore the legends, contributions, and historical findings of women in science and space exploration with customized typography."
+              image-url="https://picsum.photos/600/400?random=3"
+              variant="light"
+            ></my-card-figma>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Modals -->
+      <section>
+        <h2>Modal Component</h2>
+        <p style="opacity: 0.8; text-align: center;">Click the buttons below to open the modal dialogs built with Figma tokens:</p>
+        <div class="modal-actions">
+          <button class="btn-trigger" onclick="openModal('modal-dark')">Open Dark Modal</button>
+          <button class="btn-trigger" style="background-color: #475569;" onclick="openModal('modal-light')">Open Light Modal</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Modals -->
+    <my-modal id="modal-dark" title="Is the moon the Earth's only natural satellite?" variant="default">
+      一般认为月亮形成于约45亿年前，即地球出现后的不久。有关它的起源有几种假说，但没有一种能完全合理地作毫无破绽的解释，最被普遍认可的是大碰撞说，它假设月球形成于地球与火星般大小的「忒伊亚」之间的一次巨大撞击。
+    </my-modal>
+
+    <my-modal id="modal-light" title="Is the moon the Earth's only natural satellite?" variant="light">
+      一般认为月亮形成于约45亿年前，即地球出现后的不久。有关它的起源有几种假说，但没有一种能完全合理地作毫无破绽的解释，最被普遍认可的是大碰撞说，它假设月球形成于地球与火星般大小的「忒伊亚」之间的一次巨大撞击。
+    </my-modal>
+
+    <script>
+      // Handle navigation tab changes
+      document.querySelectorAll('my-navbar').forEach(nav => {
+        nav.addEventListener('tab-change', (e) => {
+          console.log(`Tab changed to ${e.detail.tab} on ${nav.id}`);
+        });
+        nav.addEventListener('theme-toggle', () => {
+          alert('Theme Switcher clicked!');
+        });
+      });
+
+      // Handle Modal triggers
+      function openModal(id) {
+        document.getElementById(id).open = true;
+      }
+
+      document.querySelectorAll('my-modal').forEach(modal => {
+        modal.addEventListener('confirm', () => {
+          alert(`Confirmed on ${modal.id}!`);
+          modal.open = false;
+        });
+        modal.addEventListener('close', () => {
+          console.log(`Closed ${modal.id}`);
+        });
+      });
+    </script>
   </body>
 </html>
