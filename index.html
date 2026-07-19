@@ -4,10 +4,12 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lit Figma Showroom</title>
+
+    
+    <title>Lit Component Showroom</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./src/index.css" />
     <script type="module" src="/src/main.ts"></script>
     <style>
@@ -28,7 +30,6 @@
           color: #0f172a;
         }
       }
-      
       .showroom-container {
         max-width: 1200px;
         width: 100%;
@@ -129,6 +130,11 @@
       .btn-trigger:hover {
         background-color: #5659b8;
         transform: translateY(-2px);
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
       }
     </style>
   </head>
@@ -240,5 +246,36 @@
         });
       });
     </script>
+    <div class="showroom-container">
+      <header>
+        <h1>Agent Component Lab</h1>
+        <p>Showcasing the premium &lt;my-card&gt; LitElement component</p>
+      </header>
+      
+      <main class="card-grid">
+        <!-- Variant: Default -->
+        <my-card 
+          title="Default Card Variant" 
+          description="This is the standard glassmorphic card design. It features a soft backdrop blur, subtle border highlight, and responsive layout suited for most content feeds."
+          image-url="https://picsum.photos/600/400?random=1"
+          variant="default"
+        ></my-card>
+
+        <!-- Variant: Highlighted -->
+        <my-card 
+          title="Highlighted Card Variant" 
+          description="An eye-catching card featuring a vibrant purple-pink mesh gradient, custom hover tilt rotation, and a mouse-tracking radial glow effect."
+          image-url="https://picsum.photos/600/400?random=2"
+          variant="highlighted"
+        ></my-card>
+
+        <!-- Variant: Compact -->
+        <my-card 
+          title="Compact Card Variant" 
+          description="A space-efficient variant designed for denser UI layouts. Ideal for quick lists or sidebars where space is at a premium."
+          variant="compact"
+        ></my-card>
+      </main>
+    </div>
   </body>
 </html>
